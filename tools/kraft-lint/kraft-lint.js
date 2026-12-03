@@ -476,4 +476,3 @@ module.exports = { run, loadStandard, waiversOn, walk, readText };
     process.exitCode = 2;
   }
 }
-
