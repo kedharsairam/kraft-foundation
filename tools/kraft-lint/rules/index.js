@@ -641,6 +641,7 @@ const quality = [
   },
   {
     id: 'quality.ci-runs-the-gate',
+    docs: true,
     perFile: true,
     appliesTo: (r) => /^\.github\/workflows\//.test(r),
     // Repo-level in effect but easy per-file: no workflow mentions the gate.
@@ -648,12 +649,14 @@ const quality = [
   },
   {
     id: 'quality.ci-runs-tests',
+    docs: true,
     perFile: true,
     appliesTo: (r) => /^\.github\/workflows\//.test(r),
     check: ({ raw }) => (raw.includes('testDebugUnitTest') || raw.includes('gradlew test') ? [] : [{ message: 'this workflow does not run the unit tests.' }]),
   },
   {
     id: 'quality.toolchain-uniform',
+    docs: true,
     appliesTo: (r) => /gradle-wrapper\.properties$/.test(r),
     severityOverride: 'warn',
     check: ({ raw }) => {

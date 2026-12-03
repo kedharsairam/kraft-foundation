@@ -467,6 +467,8 @@ if (require.main === module) {
     });
   }
 
+module.exports = { run, loadStandard, waiversOn, walk, readText };
+
   try {
     process.exitCode = main(process.argv);
   } catch (e) {
@@ -475,4 +477,3 @@ if (require.main === module) {
   }
 }
 
-module.exports = { run, loadStandard, waiversOn, walk, readText };
