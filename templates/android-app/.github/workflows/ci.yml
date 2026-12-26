@@ -30,21 +30,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # CHANGE: this must equal `working-directory` above.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: newkraft-app
 
       # The foundation is a sibling checkout because the app consumes it as a composite build.
-      # It is public, so no credentials are needed at all — an app that adopted the foundation
-      # while it was private needed a read-only deploy key, and trainkraft's existed until the
-      # rename. A public repository makes the problem zero instead of nine.
+      # It is public, so no credentials are needed at all.
       - name: Checkout kraft-foundation
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: kedharsairam/kraft-foundation
           path: kraft-foundation
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'

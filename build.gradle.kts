@@ -4,6 +4,6 @@
 // Consumed via composite build: includeBuild("../kraft-ui") in app settings.
 
 plugins {
-    id("com.android.library") version "9.3.1" apply false
+    id("com.android.library") version "9.5.3" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.10" apply false
 }
